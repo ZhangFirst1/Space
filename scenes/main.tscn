@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://bgb80gyhttkis"]
 
 [ext_resource type="PackedScene" uid="uid://d4mo8inrt3x10" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://cwpg12hfccvku" path="res://scenes/meteor.tscn" id="2_0wfyh"]
 
 [node name="Main" type="Node2D" unique_id=2014745370]
 
 [node name="Player" parent="." unique_id=1447007671 instance=ExtResource("1_o5qli")]
+position = Vector2(480, 600)
+
+[node name="Meteor" parent="." unique_id=506273555 instance=ExtResource("2_0wfyh")]
+position = Vector2(480, 80)

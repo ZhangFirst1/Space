@@ -12,6 +12,8 @@ pub struct Player {
     #[export]
     screen_margin: f32,     // 玩家中心距离视口边缘保留多少单位
 
+    has_crashed: bool,      // 是否碰撞
+
     base: Base<Area2D>,     // 访问引擎基类对象所需的包装字段
 }
 
@@ -23,6 +25,7 @@ impl IArea2D for Player {
         Self {
             speed: 400.0,
             screen_margin: 32.0,
+            has_crashed: false,
             base,
         }
     }
@@ -30,6 +33,17 @@ impl IArea2D for Player {
     // ready 对应 Godot 的 _ready()：节点进入场景树，且子节点准备好之后执行
     fn ready(&mut self) {
         godot_print!("Player ready!");
+
+        // Gd<Player>：指向当前玩家节点的 Godot 句柄，用作回调接收者。
+        let player = self.to_gd();
+        // clone 复制的是句柄，不是节点；upcast 消耗传给它的句柄，所以先 clone()，以便保留原来的 Gd<Player>
+        // upcast 用基类类型访问同一个节点
+        let area = player.clone().upcast::<Area2D>();
+
+        // 从 Area2D 取得内置信号，把它接到 Player 的 Rust 方法上。
+        area.signals()
+            .area_entered()
+            .connect_other(&player, Self::on_meteor_entered);
     }
 
     // 对应 Godot 的 _physics_process()
@@ -76,5 +90,19 @@ impl IArea2D for Player {
 
         // 将计算结果真正写回 Godot 节点, base_mut()：可变访问基类
         self.base_mut().set_position(position);
+    }
+}
+
+impl Player {
+    // _area 是进入玩家检测范围的 Area2D；当前不需要读取它的属性
+    fn on_meteor_entered(&mut self, _area: Gd<Area2D>) {
+        if self.has_crashed {
+            return;
+        }
+
+        self.has_crashed = true;
+        // 只停止玩家的 physics_process；原来的输入读取和位移都在里面
+        self.base_mut().set_physics_process(false);
+        godot_print!("Game over: hit a meteor!");
     }
 }

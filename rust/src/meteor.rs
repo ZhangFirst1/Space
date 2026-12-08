@@ -4,7 +4,7 @@ use godot::prelude::*;
 #[derive(GodotClass)]
 #[class(base = Area2D)]
 pub struct Meteor {
-    #[exprot]
+    #[export]
     speed: f32,
 
     base: Base<Area2D>,
@@ -28,6 +28,7 @@ impl IArea2D for Meteor {
 
         // 多走 64 个单位再清理，避免陨石还露在屏幕里就消失。
         if position.y > bottom + 64.0 {
+            // 请求 Godot 在当前帧结束时删除节点
             self.base_mut().queue_free();
             return;
         }

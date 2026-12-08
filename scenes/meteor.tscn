@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cwpg12hfccvku"]
+
+[ext_resource type="Texture2D" uid="uid://myvdyxdbw30h" path="res://icon.svg" id="1_tcwo0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s4sob"]
+
+[node name="Meteor" type="Meteor" unique_id=506273555]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=390221980]
+modulate = Color(0.96475226, 0.53566146, 0.52312666, 1)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_tcwo0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=269871534]
+shape = SubResource("CircleShape2D_s4sob")

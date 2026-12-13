@@ -3,6 +3,10 @@ use godot::prelude::*;
 // 将player.rs纳入编译 
 mod player;
 mod meteor;
+mod game;
+mod bullet;
+mod explosion;
+mod pickup;
 
 // 表示这个扩展库的标记类型
 struct SpaceExtension;

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d837hnem5vub"]
+
+[ext_resource type="Texture2D" uid="uid://brl2u8fyspiad" path="res://assets/textures/bullet.png" id="1_pg2rt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ik7fo"]
+radius = 16.0
+
+[node name="Pickup" type="Pickup" unique_id=1426607955]
+collision_layer = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=257333362]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("1_pg2rt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=323242908]
+shape = SubResource("CircleShape2D_ik7fo")
+
+[node name="Label" type="Label" parent="." unique_id=1469513791]
+offset_left = 16.0
+offset_top = -12.0
+offset_right = 56.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 20
+text = "S"

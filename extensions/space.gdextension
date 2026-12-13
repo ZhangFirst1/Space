@@ -4,3 +4,4 @@ compatibility_minimum = "4.2"
 
 [libraries]
 windows.debug.x86_64 = "res://extensions/bin/debug/space.dll"
+windows.release.x86_64 = "res://extensions/bin/release/space.dll"

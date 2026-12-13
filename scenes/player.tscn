@@ -1,16 +1,25 @@
 [gd_scene format=3 uid="uid://d4mo8inrt3x10"]
 
-[ext_resource type="Texture2D" uid="uid://myvdyxdbw30h" path="res://icon.svg" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://d3u5xyen3i2jy" path="res://scenes/bullet.tscn" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://cv1q5fuugi6e0" path="res://assets/textures/ship.png" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://dso8c1komqmu" path="res://scenes/wingman.tscn" id="2_qhqgy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ik7fo"]
 radius = 30.0
 
 [node name="Player" type="Player" unique_id=1447007671]
+bullet_scene = ExtResource("1_g2els")
+wingman_scene = ExtResource("2_qhqgy")
 collision_mask = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1075352103]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_3vyb7")
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1866749721]
 shape = SubResource("CircleShape2D_ik7fo")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=2144056509]
+position = Vector2(0, -40)
+
+[node name="Wingmen" type="Node2D" parent="." unique_id=1835607349]

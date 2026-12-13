@@ -2,11 +2,62 @@
 
 [ext_resource type="PackedScene" uid="uid://d4mo8inrt3x10" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cwpg12hfccvku" path="res://scenes/meteor.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bwy5qs0y0br74" path="res://scenes/explosion.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://d837hnem5vub" path="res://scenes/pickup.tscn" id="3_jyhfs"]
 
-[node name="Main" type="Node2D" unique_id=2014745370]
+[node name="Main" type="Game" unique_id=509002618]
+meteor_scene = ExtResource("2_0wfyh")
+explosion_scene = ExtResource("2_sugp2")
+pickup_scene = ExtResource("3_jyhfs")
 
 [node name="Player" parent="." unique_id=1447007671 instance=ExtResource("1_o5qli")]
 position = Vector2(480, 600)
 
-[node name="Meteor" parent="." unique_id=506273555 instance=ExtResource("2_0wfyh")]
-position = Vector2(480, 80)
+[node name="Meteors" type="Node2D" parent="." unique_id=1025498314]
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=2050347356]
+process_callback = 0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1676914130]
+
+[node name="GameOverScreen" type="Control" parent="HUD" unique_id=876735436]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Message" type="Label" parent="HUD/GameOverScreen" unique_id=1366343598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "游戏结束
+按 R 重新开始"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="HUD" unique_id=214200860]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 336.0
+offset_bottom = 176.0
+theme_override_font_sizes/font_size = 24
+text = "存活：0.0 秒
+得分：0
+难度：1
+击碎：0"
+
+[node name="Bullets" type="Node2D" parent="." unique_id=164975545]
+
+[node name="Effects" type="Node2D" parent="." unique_id=184725924]
+
+[node name="Pickups" type="Node2D" parent="." unique_id=450035452]
+
+[node name="PickupTimer" type="Timer" parent="." unique_id=231050819]
+process_callback = 0
+one_shot = true
